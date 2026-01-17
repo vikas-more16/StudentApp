@@ -17,7 +17,7 @@ export default function Login() {
 
       {/* Inputs */}
       <TextInput
-        placeholder="Teacher ID"
+        placeholder="Student ID"
         placeholderTextColor="#999"
         style={styles.input}
       />

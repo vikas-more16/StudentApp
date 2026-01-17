@@ -22,7 +22,7 @@ export default function ForgotPassword() {
 
       {/* Inputs */}
       <TextInput
-        placeholder="Teacher ID"
+        placeholder="Student ID"
         placeholderTextColor="#999"
         style={styles.input}
       />
