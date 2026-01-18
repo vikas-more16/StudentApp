@@ -1,21 +1,35 @@
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 
-export default function Welcome() {
+export default function WelcomeScreen() {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
-      {/* Title */}
-      <Text style={styles.title}>Welcome!{"\n"}To Attendify</Text>
+      {/* Center Logo */}
+      <View style={styles.centerWrapper}>
+        <Image
+          source={require("../assets/images/AttendifyLogo.png")}
+          style={styles.logo}
+        />
+      </View>
 
-      {/* Login Button */}
-      <TouchableOpacity
-        style={styles.button}
-        onPress={() => router.push("/login")}
-      >
-        <Text style={styles.btnText}>Login to continue</Text>
-      </TouchableOpacity>
+      {/* Bottom Section */}
+      <View style={styles.bottomRow}>
+        <View style={styles.dots}>
+          <View style={[styles.dot, styles.activeDot]} />
+          <View style={styles.dot} />
+          <View style={styles.dot} />
+          <View style={styles.dot} />
+        </View>
+
+        <TouchableOpacity
+          style={styles.nextButton}
+          onPress={() => router.push("/onboarding2")}
+        >
+          <Text style={styles.nextText}>Next</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -24,30 +38,48 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F7F7F7",
+    paddingHorizontal: 24,
+    paddingVertical: 40,
+  },
+  centerWrapper: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 24,
   },
-
-  title: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: "#000",
-    textAlign: "center",
-    marginBottom: 30,
-    lineHeight: 34,
+  logo: {
+    width: 260,
+    height: 260,
+    resizeMode: "contain",
   },
-
-  button: {
+  bottomRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  dots: {
+    flexDirection: "row",
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: "#CDEDEA",
+    marginRight: 6,
+  },
+  activeDot: {
     backgroundColor: "#1BC5BD",
-    paddingVertical: 14,
-    paddingHorizontal: 32,
-    borderRadius: 10,
+    width: 16,
   },
-
-  btnText: {
+  nextButton: {
+    backgroundColor: "#1BC5BD",
+    paddingHorizontal: 28,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  nextText: {
     color: "#fff",
-    fontSize: 16,
     fontWeight: "600",
+    fontSize: 16,
   },
 });

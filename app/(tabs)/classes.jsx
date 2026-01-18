@@ -29,25 +29,45 @@ export default function ClassesAndTimeTable() {
           subject="DSS"
           teacher="Dr. P K Bharne"
           percent={85}
-          onPress={() => router.push("/classes/DSS")}
+          onPress={() =>
+            router.push({
+              pathname: "/subject",
+              params: { subject: "DSS" },
+            })
+          }
         />
         <ClassCard
           subject="CD"
           teacher="Prof. C M Mankar"
           percent={95}
-          onPress={() => router.push("/classes/CD")}
+          onPress={() =>
+            router.push({
+              pathname: "/subject",
+              params: { subject: "CD" },
+            })
+          }
         />
         <ClassCard
           subject="AI"
           teacher="Dr. R A Zamre"
           percent={75}
-          onPress={() => router.push("/classes/AI")}
+          onPress={() =>
+            router.push({
+              pathname: "/subject",
+              params: { subject: "AI" },
+            })
+          }
         />
         <ClassCard
           subject="DBMS"
           teacher="Prof. R V Deshmukh"
           percent={40}
-          onPress={() => router.push("/classes/DBMS")}
+          onPress={() =>
+            router.push({
+              pathname: "/subject",
+              params: { subject: "DBMS" },
+            })
+          }
         />
 
         {/* Time Table */}
@@ -92,7 +112,9 @@ function TimeTable() {
       <View style={styles.row}>
         <Text style={styles.timeCell}></Text>
         {days.map((d) => (
-          <Text key={d} style={styles.headCell}>{d}</Text>
+          <Text key={d} style={styles.headCell}>
+            {d}
+          </Text>
         ))}
       </View>
 
@@ -100,7 +122,9 @@ function TimeTable() {
         <View key={time} style={styles.row}>
           <Text style={styles.timeCell}>{time}</Text>
           {data[i].map((sub, j) => (
-            <Text key={j} style={styles.cell}>{sub}</Text>
+            <Text key={j} style={styles.cell}>
+              {sub}
+            </Text>
           ))}
         </View>
       ))}

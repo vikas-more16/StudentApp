@@ -27,7 +27,7 @@ export default function Onboarding4() {
         {/* Get Started Button */}
         <TouchableOpacity
           style={styles.nextButton}
-          onPress={() => router.replace("/welcome")}
+          onPress={() => router.replace("/(tabs)/dashboard")}
         >
           <Text style={styles.nextText}>Get Started</Text>
         </TouchableOpacity>

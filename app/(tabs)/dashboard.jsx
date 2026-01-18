@@ -9,6 +9,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 
+
+
+
+
 export default function Dashboard() {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
@@ -41,7 +45,10 @@ export default function Dashboard() {
 
         {/* Actions */}
         <View style={styles.actions}>
-          <TouchableOpacity style={[styles.action, styles.green]}>
+          <TouchableOpacity
+            style={[styles.action, styles.green]}
+            onPress={() => router.push("/scan")}
+          >
             <Text style={styles.icon}>📷</Text>
             <Text style={styles.actionText}>
               Scan QR{"\n"}Mark Attendance
@@ -59,7 +66,7 @@ export default function Dashboard() {
           </TouchableOpacity>
 
 
-          
+
         </View>
 
         {/* Classes */}
